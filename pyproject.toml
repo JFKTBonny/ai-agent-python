@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agents-python"
+version = "1.0.0"
+description = "Learn to build AI agents in Python: from language foundations to production agents."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.40",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.setuptools.packages.find]
+include = ["agentkit*", "capstone*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "UP046", "UP047"]  # keep TypeVar style: clearer for learners
+
+[tool.ruff.lint.per-file-ignores]
+"lessons/**" = ["E402", "B023"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
